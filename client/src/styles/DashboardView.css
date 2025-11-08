@@ -1,0 +1,147 @@
+/* DashboardView.css */
+
+/* Base Styles */
+.dashboard-view {
+  padding: 2rem;
+  color: #333;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-left: 85px;
+}
+
+.dashboard-view h2 {
+  color: #1b2a39;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+/* Summary Cards */
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card h3 {
+  color: #1b2a39;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.summary-card p {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #3498db;
+  margin: 0;
+}
+
+.summary-card:nth-child(4) p {
+  color: #2ecc71;
+}
+
+/* Charts Section */
+.dashboard-chart {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.dashboard-chart h3 {
+  color: #1b2a39;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 400px;
+  width: 100%;
+}
+
+/* Loading and Error States */
+.error-message {
+  color: #e74c3c;
+  padding: 1rem;
+  background: rgba(231, 76, 60, 0.1);
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .dashboard-view {
+    padding: 1rem;
+  }
+
+  .dashboard-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .chart-container {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    height: 250px;
+  }
+}
+
+/* Animation Enhancements */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-summary,
+.dashboard-chart {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.dashboard-chart:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.dashboard-chart:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* Chart.js Canvas Overrides */
+canvas {
+  max-height: 100% !important;
+  max-width: 100% !important;
+}
+
+
+@media (max-width: 768px) {
+  .dashboard-view{
+    margin-left: 0px;
+   }
+}

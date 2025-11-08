@@ -1,0 +1,232 @@
+/* ===========================
+   Professional Light Checkout Modal
+   =========================== */
+:root {
+  --bg-overlay: rgba(0, 0, 0, 0.35);
+  --modal-bg: #ffffff;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-active: #1a3bad;
+  --text-primary: #12131a;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --error-color: #dc2626;
+  --error-bg: #fee2e2;
+  --input-border: #cbd5e1;
+  --input-focus: #2563eb;
+  --box-shadow: 0 16px 40px rgba(37, 99, 235, 0.12);
+  --border-radius: 14px;
+  --transition-time: 0.3s;
+  --font-family: 'Inter', sans-serif;
+}
+
+/* Overlay */
+.checkout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 2000;
+}
+
+/* Modal content */
+.checkout-modal-content {
+  background: var(--modal-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 3rem 2.5rem;
+  position: relative;
+  font-family: var(--font-family);
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  -webkit-overflow-scrolling: touch;
+}
+.checkout-modal-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Close button */
+.checkout-modal-content > button:first-of-type {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: #f9fafb;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-time);
+  border-radius: 50%;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+.checkout-modal-content > button:first-of-type:hover {
+  background: #eef2ff;
+  color: var(--primary-color);
+  transform: scale(1.15);
+}
+
+/* Title */
+.checkout-modal-content h2 {
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 2.25rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Order summary container */
+.order-summary {
+  background: #f9fafb;
+  border-radius: var(--border-radius);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2.25rem;
+  box-shadow: inset 0 0 20px rgba(37, 99, 235, 0.06);
+}
+.order-summary > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.order-summary > div:last-child {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  border-bottom: none;
+}
+
+/* Error message */
+.error-message {
+  background: var(--error-bg);
+  border-radius: var(--border-radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--error-color);
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: inset 0 0 15px rgba(220, 38, 38, 0.12);
+  text-align: center;
+}
+
+/* Form styling */
+.checkout-modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Input fields - modern underline style */
+.checkout-modal-content form input {
+  width: 100%;
+  border: none;
+  border-bottom: 2.5px solid var(--input-border);
+  padding: 0.9rem 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  background: transparent;
+  transition: border-color var(--transition-time), box-shadow var(--transition-time);
+  font-family: var(--font-family);
+}
+
+.checkout-modal-content form input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.checkout-modal-content form input:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+/* Expiry + CVV grouped in two columns */
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.2rem;
+}
+
+/* Submit button */
+.checkout-modal-content form button {
+  padding: 1.15rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-time), box-shadow var(--transition-time), transform var(--transition-time);
+  box-shadow: var(--box-shadow);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.checkout-modal-content form button:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.4);
+}
+
+.checkout-modal-content form button:active:not(:disabled) {
+  background: var(--primary-active);
+  box-shadow: var(--box-shadow);
+  transform: translateY(0);
+}
+
+.checkout-modal-content form button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secure payment text */
+.checkout-modal-content form::after {
+  content: '🔒 Secure and encrypted payment';
+  display: block;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .checkout-modal-content {
+    padding: 2rem 2rem 1.5rem;
+  }
+  .checkout-modal-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+  }
+  .order-summary > div {
+    font-size: 0.95rem;
+  }
+  .checkout-modal-content form input {
+    font-size: 1rem;
+  }
+  .checkout-modal-content form button {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}

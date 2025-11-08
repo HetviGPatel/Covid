@@ -1,0 +1,87 @@
+/* Section Styles */
+.features {
+  padding: 60px 20px;
+  background: #f0f8f0;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.features h3 {
+  font-size: 2rem;
+  color: #111827;
+  margin-bottom: 40px;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.features h3::after {
+  content: '';
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, #3bf673, #06d477af);
+  display: block;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Grid Layout */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+}
+
+/* Feature Card */
+.feature-card {
+  padding: 30px 25px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+}
+
+/* Icon Styling - professional look */
+.feature-icon {
+  font-size: 2.4rem;
+  color: #49a370;
+  background: #e0e7ff;
+  width: 70px;
+  height: 70px;
+  line-height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1);
+  background: #49a370;
+  color: #fff;
+}
+
+/* Title */
+.feature-card h4 {
+  font-size: 1.25rem;
+  color: #1e293b;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Description */
+.feature-card p {
+  color: #4b6354;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

@@ -1,0 +1,239 @@
+/* BookingRequestsView.css */
+
+/* Base Styles */
+.booking-requests-view {
+  padding: 2rem;
+  margin-left: 90px !important;
+  color: #333;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.booking-requests-view h2 {
+  color: #1b2a39;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+/* Filters Section */
+.booking-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.search-filter {
+  flex: 1;
+  min-width: 300px;
+}
+
+.search-filter input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-filter input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.status-filter select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.status-filter select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+/* Table Styles */
+.booking-table-container {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.booking-table th {
+  background-color: #1b2a39;
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.booking-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.booking-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Fixed hover issue - now only affects non-status cells */
+.booking-table tr:hover td:not(.status-pending):not(.status-approved):not(.status-rejected):not(.status-completed) {
+  background-color: rgba(52, 152, 219, 0.05);
+}
+
+/* Enhanced Status Badges */
+.status-pending,
+.status-approved,
+.status-rejected,
+.status-completed {
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  display: inline-block;
+  min-width: 100px;
+  text-align: center;
+}
+
+.status-pending {
+  color: #f39c12;
+  background-color: rgba(243, 156, 18, 0.1);
+}
+
+.status-approved {
+  color: #2ecc71;
+  background-color: rgba(46, 204, 113, 0.1);
+}
+
+.status-rejected {
+  color: #e74c3c;
+  background-color: rgba(231, 76, 60, 0.1);
+}
+
+.status-completed {
+  color: #3498db;
+  background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* Hover states for status badges */
+.status-pending:hover {
+  background-color: rgba(243, 156, 18, 0.2);
+}
+
+.status-approved:hover {
+  background-color: rgba(46, 204, 113, 0.2);
+}
+
+.status-rejected:hover {
+  background-color: rgba(231, 76, 60, 0.2);
+}
+
+.status-completed:hover {
+  background-color: rgba(52, 152, 219, 0.2);
+}
+
+/* Action Buttons */
+.approve-btn-b,
+.reject-btn-b,
+.complete-btn-b {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.approve-btn-b {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.approve-btn-b:hover {
+  background-color: #27ae60;
+}
+
+.reject-btn-b {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.reject-btn-b:hover {
+  background-color: #c0392b;
+}
+
+.complete-btn-b {
+  background-color: #3498db;
+  color: white;
+}
+
+.complete-btn-b:hover {
+  background-color: #2980b9;
+}
+
+/* No Data Message */
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .booking-requests-view {
+    padding: 1rem;
+    margin-left: 0 !important;
+  }
+
+  .booking-filters {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .search-filter {
+    min-width: auto;
+  }
+
+  .status-pending,
+  .status-approved,
+  .status-rejected,
+  .status-completed {
+    min-width: auto;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+/* Animation Enhancements */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.booking-table-container {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Button Active States */
+button:active {
+  transform: scale(0.98);
+}

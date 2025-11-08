@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3ed93303418608f00f7cd134743ecb6c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_3ed93303418608f00f7cd134743ecb6c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3ed93303418608f00f7cd134743ecb6c = L.map(
+                "map_3ed93303418608f00f7cd134743ecb6c",
+                {
+                    center: [22.0, 80.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_50a844e5d19d3f6bdbbe295873fbea65 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_50a844e5d19d3f6bdbbe295873fbea65.addTo(map_3ed93303418608f00f7cd134743ecb6c);
+        
+    
+            var marker_cluster_435ff29aa40a7472a8c2486459c4d5a3 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_447e4c82793e1e6abb95cc9051021607 = L.marker(
+                [25.0961, 85.3131],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_272168712a43ff5f9df4eb1f63bbd1a5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e725ed4b29f7edd4b79407174e3b1e81 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_32968f05dfa080eb947c2d2e297b4476 = $(`<div id="html_32968f05dfa080eb947c2d2e297b4476" style="width: 100.0%; height: 100.0%;">                 <b>Bihar</b><br/>                 Confirmed: 830653<br/>                 Recovered: 818348<br/>                 Deaths: 12256             </div>`)[0];
+                popup_e725ed4b29f7edd4b79407174e3b1e81.setContent(html_32968f05dfa080eb947c2d2e297b4476);
+            
+        
+
+        marker_447e4c82793e1e6abb95cc9051021607.bindPopup(popup_e725ed4b29f7edd4b79407174e3b1e81)
+        ;
+
+        
+    
+    
+            marker_447e4c82793e1e6abb95cc9051021607.bindTooltip(
+                `<div>
+                     Bihar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_447e4c82793e1e6abb95cc9051021607.setIcon(icon_272168712a43ff5f9df4eb1f63bbd1a5);
+            
+    
+            var marker_c3add59ff0888055372bed3dab66d862 = L.marker(
+                [28.6139, 77.209],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_f3c95b1a7521ac70e5c6315909853718 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df373e83fd7dd37e6bdb260dfbfe00ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_41700638dad59549b6b79cab7116805d = $(`<div id="html_41700638dad59549b6b79cab7116805d" style="width: 100.0%; height: 100.0%;">                 <b>Delhi</b><br/>                 Confirmed: 1899072<br/>                 Recovered: 1868543<br/>                 Deaths: 26188             </div>`)[0];
+                popup_df373e83fd7dd37e6bdb260dfbfe00ac.setContent(html_41700638dad59549b6b79cab7116805d);
+            
+        
+
+        marker_c3add59ff0888055372bed3dab66d862.bindPopup(popup_df373e83fd7dd37e6bdb260dfbfe00ac)
+        ;
+
+        
+    
+    
+            marker_c3add59ff0888055372bed3dab66d862.bindTooltip(
+                `<div>
+                     Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c3add59ff0888055372bed3dab66d862.setIcon(icon_f3c95b1a7521ac70e5c6315909853718);
+            
+    
+            var marker_f85c514507d02a4c423cacf5539dd6c0 = L.marker(
+                [22.2587, 71.1924],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_526745c1b42c7a3f274d3bb2f6222bb6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2d26305bee42f68f1f771eb86183b41d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ecccaa75dce1cc6b2df4101893b2dae = $(`<div id="html_4ecccaa75dce1cc6b2df4101893b2dae" style="width: 100.0%; height: 100.0%;">                 <b>Gujarat</b><br/>                 Confirmed: 1224657<br/>                 Recovered: 1213502<br/>                 Deaths: 10944             </div>`)[0];
+                popup_2d26305bee42f68f1f771eb86183b41d.setContent(html_4ecccaa75dce1cc6b2df4101893b2dae);
+            
+        
+
+        marker_f85c514507d02a4c423cacf5539dd6c0.bindPopup(popup_2d26305bee42f68f1f771eb86183b41d)
+        ;
+
+        
+    
+    
+            marker_f85c514507d02a4c423cacf5539dd6c0.bindTooltip(
+                `<div>
+                     Gujarat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f85c514507d02a4c423cacf5539dd6c0.setIcon(icon_526745c1b42c7a3f274d3bb2f6222bb6);
+            
+    
+            var marker_e961f1857ebee67c324b57a370b8bd23 = L.marker(
+                [15.3173, 75.7139],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_e08de06a8418831db06de9244aefdfa5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e92caec5a507c0913dc1374a8bc84f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_12d98288f264937c762c2f3940ecbb2f = $(`<div id="html_12d98288f264937c762c2f3940ecbb2f" style="width: 100.0%; height: 100.0%;">                 <b>Karnataka</b><br/>                 Confirmed: 3949446<br/>                 Recovered: 3907480<br/>                 Deaths: 40105             </div>`)[0];
+                popup_8e92caec5a507c0913dc1374a8bc84f3.setContent(html_12d98288f264937c762c2f3940ecbb2f);
+            
+        
+
+        marker_e961f1857ebee67c324b57a370b8bd23.bindPopup(popup_8e92caec5a507c0913dc1374a8bc84f3)
+        ;
+
+        
+    
+    
+            marker_e961f1857ebee67c324b57a370b8bd23.bindTooltip(
+                `<div>
+                     Karnataka
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e961f1857ebee67c324b57a370b8bd23.setIcon(icon_e08de06a8418831db06de9244aefdfa5);
+            
+    
+            var marker_8f1b63a66dd1a353f2c5e5285bbef20f = L.marker(
+                [19.7515, 75.7139],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_6c2e9154a2b2bb188c84001c31af0021 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_42211c28f9b8ca367fcdb8fd83a36fe1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2a66336657d771690beefd0321f7710a = $(`<div id="html_2a66336657d771690beefd0321f7710a" style="width: 100.0%; height: 100.0%;">                 <b>Maharashtra</b><br/>                 Confirmed: 7880337<br/>                 Recovered: 7731029<br/>                 Deaths: 147853             </div>`)[0];
+                popup_42211c28f9b8ca367fcdb8fd83a36fe1.setContent(html_2a66336657d771690beefd0321f7710a);
+            
+        
+
+        marker_8f1b63a66dd1a353f2c5e5285bbef20f.bindPopup(popup_42211c28f9b8ca367fcdb8fd83a36fe1)
+        ;
+
+        
+    
+    
+            marker_8f1b63a66dd1a353f2c5e5285bbef20f.bindTooltip(
+                `<div>
+                     Maharashtra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8f1b63a66dd1a353f2c5e5285bbef20f.setIcon(icon_6c2e9154a2b2bb188c84001c31af0021);
+            
+    
+            var marker_ddb59d2d5a434712c0ab23e2c31771f9 = L.marker(
+                [27.0238, 74.2179],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_4dfd65d15056d07f309dee901920ff62 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1e35f97f01adba2352edaad54b179957 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5547d29e2c5bb512d17bd4a6485e0732 = $(`<div id="html_5547d29e2c5bb512d17bd4a6485e0732" style="width: 100.0%; height: 100.0%;">                 <b>Rajasthan</b><br/>                 Confirmed: 1284618<br/>                 Recovered: 1274448<br/>                 Deaths: 9554             </div>`)[0];
+                popup_1e35f97f01adba2352edaad54b179957.setContent(html_5547d29e2c5bb512d17bd4a6485e0732);
+            
+        
+
+        marker_ddb59d2d5a434712c0ab23e2c31771f9.bindPopup(popup_1e35f97f01adba2352edaad54b179957)
+        ;
+
+        
+    
+    
+            marker_ddb59d2d5a434712c0ab23e2c31771f9.bindTooltip(
+                `<div>
+                     Rajasthan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ddb59d2d5a434712c0ab23e2c31771f9.setIcon(icon_4dfd65d15056d07f309dee901920ff62);
+            
+    
+            var marker_a5cbb6f07fa9023fe45de3e5f8615e1d = L.marker(
+                [11.1271, 78.6569],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_04c93ccc6e2c7ddff102b220533bc5e1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_86c73a7e9b11c33070a2de4e8d737b16 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5841f9ebcd9e17dab3a1417d68e9995 = $(`<div id="html_d5841f9ebcd9e17dab3a1417d68e9995" style="width: 100.0%; height: 100.0%;">                 <b>Tamil Nadu</b><br/>                 Confirmed: 3454556<br/>                 Recovered: 3416107<br/>                 Deaths: 38025             </div>`)[0];
+                popup_86c73a7e9b11c33070a2de4e8d737b16.setContent(html_d5841f9ebcd9e17dab3a1417d68e9995);
+            
+        
+
+        marker_a5cbb6f07fa9023fe45de3e5f8615e1d.bindPopup(popup_86c73a7e9b11c33070a2de4e8d737b16)
+        ;
+
+        
+    
+    
+            marker_a5cbb6f07fa9023fe45de3e5f8615e1d.bindTooltip(
+                `<div>
+                     Tamil Nadu
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a5cbb6f07fa9023fe45de3e5f8615e1d.setIcon(icon_04c93ccc6e2c7ddff102b220533bc5e1);
+            
+    
+            var marker_77b7cce55aed1034919ee9cc1ee9140e = L.marker(
+                [26.8467, 80.9462],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_324e8eacd0ae5d27b3e8c51bc53a73f4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e5733f633d4ec7ca465e84f16c0deb74 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e7f0aeba942375ac08db95ebb6b42b0 = $(`<div id="html_9e7f0aeba942375ac08db95ebb6b42b0" style="width: 100.0%; height: 100.0%;">                 <b>Uttar Pradesh</b><br/>                 Confirmed: 2077406<br/>                 Recovered: 2052615<br/>                 Deaths: 23513             </div>`)[0];
+                popup_e5733f633d4ec7ca465e84f16c0deb74.setContent(html_9e7f0aeba942375ac08db95ebb6b42b0);
+            
+        
+
+        marker_77b7cce55aed1034919ee9cc1ee9140e.bindPopup(popup_e5733f633d4ec7ca465e84f16c0deb74)
+        ;
+
+        
+    
+    
+            marker_77b7cce55aed1034919ee9cc1ee9140e.bindTooltip(
+                `<div>
+                     Uttar Pradesh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77b7cce55aed1034919ee9cc1ee9140e.setIcon(icon_324e8eacd0ae5d27b3e8c51bc53a73f4);
+            
+    
+            var marker_84d55e730e80d8ec4156c3d31abb05c4 = L.marker(
+                [22.9868, 87.855],
+                {
+}
+            ).addTo(marker_cluster_435ff29aa40a7472a8c2486459c4d5a3);
+        
+    
+            var icon_11a30c6b57912294340d8aa8c3649125 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_03ae886bdab8b003a5a8c4a489997115 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69973964576ce293cf278a659dca9e44 = $(`<div id="html_69973964576ce293cf278a659dca9e44" style="width: 100.0%; height: 100.0%;">                 <b>West Bengal</b><br/>                 Confirmed: 2018763<br/>                 Recovered: 1997153<br/>                 Deaths: 21203             </div>`)[0];
+                popup_03ae886bdab8b003a5a8c4a489997115.setContent(html_69973964576ce293cf278a659dca9e44);
+            
+        
+
+        marker_84d55e730e80d8ec4156c3d31abb05c4.bindPopup(popup_03ae886bdab8b003a5a8c4a489997115)
+        ;
+
+        
+    
+    
+            marker_84d55e730e80d8ec4156c3d31abb05c4.bindTooltip(
+                `<div>
+                     West Bengal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_84d55e730e80d8ec4156c3d31abb05c4.setIcon(icon_11a30c6b57912294340d8aa8c3649125);
+            
+    
+            marker_cluster_435ff29aa40a7472a8c2486459c4d5a3.addTo(map_3ed93303418608f00f7cd134743ecb6c);
+        
+</script>
+</html>

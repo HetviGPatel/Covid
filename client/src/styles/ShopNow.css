@@ -1,0 +1,743 @@
+/* Importing Google Fonts for friendly, professional typography */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap');
+
+/* Root Variables for Green-Themed Styling */
+:root {
+  --primary-dark-green: #395e3f; /* Deep forest green for depth */
+  --primary-green: #49a370; /* Vibrant green for interactivity */
+  --secondary-green: #71a88e; /* Light green for hover effects */
+  --accent-green: #026042; /* Rich green for CTAs */
+  --accent-mint: #3b735c; /* Mint green for highlights */
+  --background-light: #f0fdf4; /* Soft green-tinted background */
+  --background-white: #ffffff; /* Pure white for cards */
+  --text-dark: #111827; /* Deep text color */
+  --text-muted: #6b7280; /* Soft gray for secondary text */
+  --shadow-sm: 0 2px 5px rgba(75, 71, 71, 0.06);
+  --shadow-md: 0 4px 10px rgba(108, 98, 98, 0.08);
+  --shadow-lg: 0 6px 18px rgba(86, 84, 84, 0.306);
+  --transition: all 0.3s ease-in-out;
+  --border-radius: 12px; /* Softer, rounded corners */
+  --gradient: linear-gradient(135deg, var(--primary-green), var(--accent-mint));
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Main Container */
+.shop-now-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 15px;
+  background: var(--background-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+/* Header Section */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 0 15px;
+  position: relative;
+}
+
+.shop-now-container h1 {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-dark-green);
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  position: relative;
+  animation: fadeIn 0.8s ease;
+}
+
+.shop-now-container h1::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--gradient);
+  border-radius: 2px;
+}
+
+.cart-icon-container {
+  position: relative;
+  transition: var(--transition);
+}
+
+.cart-icon-btn {
+  background: var(--gradient);
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.cart-icon-btn:hover {
+  transform: scale(1.15);
+  box-shadow: var(--shadow-md);
+}
+
+.cart-icon-btn svg {
+  stroke: var(--background-white);
+  width: 26px;
+  height: 26px;
+  transition: transform 0.3s ease;
+}
+
+.cart-icon-btn:hover svg {
+  transform: rotate(15deg);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--accent-mint);
+  color: var(--background-white);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  animation: pulse 0.7s ease infinite alternate;
+}
+
+/* Pulse Animation for Cart Badge */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* Shop Layout */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+  background: var(--background-white);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  position: sticky;
+  top: 30px;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.filters-sidebar:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.filters-sidebar h3 {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark-green);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.filters-sidebar h3::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--gradient);
+  border-radius: 2px;
+}
+
+.filter-section {
+  margin-bottom: 25px;
+}
+
+.filter-section h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.category-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-btn {
+  background: var(--background-light);
+  border: 1px solid var(--secondary-green);
+  border-radius: 8px;
+  color: var(--primary-dark-green);
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  text-align: left;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.category-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient);
+  opacity: 0.1;
+  transition: left 0.3s ease;
+}
+
+.category-btn:hover::before {
+  left: 0;
+}
+
+.category-btn:hover {
+  background: rgba(144, 238, 144, 0.402);
+  color: var(--background-black);
+  transform: translateX(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-btn.active {
+  background: var(--gradient);
+  color: var(--background-white);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-mint);
+  cursor: pointer;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--background-light);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--gradient);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+.sort-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--secondary-green);
+  border-radius: 8px;
+  background: var(--background-white);
+  color: var(--text-dark);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.sort-select:hover {
+  background: var(--secondary-green);
+  color: var(--background-white);
+}
+
+/* Products Section */
+.products-section {
+  padding: 0 15px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--background-white);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  border: 1px solid rgba(128, 128, 128, 0.322);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.product-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.1) rotate(3deg);
+}
+
+.product-card h3 {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-card .category {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.product-card .description {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  max-height: 54px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.product-card .price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-mint);
+  margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+  background: var(--gradient);
+  color: var(--background-white);
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  width: 100%;
+  border-radius: 8px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.add-to-cart-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left 0.3s ease;
+}
+
+.add-to-cart-btn:hover::before {
+  left: 0;
+}
+
+.add-to-cart-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Cart Modal */
+.cart-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100%;
+  background: var(--background-white);
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+
+.cart-modal.open {
+  transform: translateX(0);
+}
+
+.cart-modal.hidden {
+  transform: translateX(100%);
+}
+
+.cart-modal-content {
+  padding: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.close-cart-modal {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  align-self: flex-end;
+  transition: var(--transition);
+}
+
+.close-cart-modal:hover {
+  color: var(--accent-mint);
+  transform: scale(1.2) rotate(90deg);
+}
+
+.cart-modal h3 {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark-green);
+  margin-bottom: 20px;
+}
+
+.cart-items {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin-bottom: 25px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--background-light);
+  transition: var(--transition);
+}
+
+.cart-item:hover {
+  background: var(--background-light);
+  border-radius: 8px;
+}
+
+.cart-item-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item-details {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.cart-item-details h4 {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-details p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  background: var(--background-light);
+  border: 1px solid var(--secondary-green);
+  border-radius: 6px;
+  color: var(--primary-dark-green);
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quantity-controls button:hover {
+  background: var(--accent-mint);
+  color: var(--background-white);
+  border-color: var(--accent-mint);
+}
+
+.quantity-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.quantity-controls span {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.remove-item-btn {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.remove-item-btn:hover {
+  transform: scale(1.3);
+}
+
+.cart-total {
+  text-align: right;
+  padding-top: 20px;
+  border-top: 2px solid var(--background-light);
+}
+
+.cart-total h4 {
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-dark-green);
+  margin-bottom: 20px;
+}
+
+.checkout-btn {
+  background: var(--accent-green);
+  color: var(--background-white);
+  border: none;
+  padding: 12px 24px;
+  width: 100%;
+  cursor: pointer;
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.checkout-btn:hover {
+  background: var(--primary-green);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.checkout-btn:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: var(--background-white);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  max-width: 500px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: popIn 0.4s ease-out;
+}
+
+/* Pop-in Animation for Modals */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Loading and Error States */
+.loading,
+.error {
+  text-align: center;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  padding: 60px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+.no-products,
+.empty-cart {
+  text-align: center;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  padding: 60px 0;
+  position: relative;
+}
+
+.empty-cart::after {
+  content: '🛍️';
+  font-size: 2.5rem;
+  opacity: 0.3;
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Cute Green Theme Animation */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 28px;
+  height: 28px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234ade80"><path d="M12 2a10 10 0 0 0-10 10 10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8zm-1-11h2v4h2v2h-2v4h-2v-4H9v-2h2V9z"/></svg>') no-repeat center/contain;
+  opacity: 0.4;
+  transition: var(--transition);
+}
+
+.product-card:hover::before {
+  opacity: 1;
+  animation: twirl 0.6s ease infinite;
+}
+
+/* Twirl Animation for Green Icon */
+@keyframes twirl {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(20deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .shop-layout {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .filters-sidebar {
+    position: static;
+    box-shadow: var(--shadow-sm);
+  }
+  .shop-now-container h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-now-container {
+    padding: 20px 10px;
+  }
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .product-card img {
+    height: 90px;
+  }
+  .cart-modal {
+    width: 100%;
+  }
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .shop-now-container h1 {
+    font-size: 1.8rem;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-card {
+    padding: 12px;
+  }
+  .cart-modal-content {
+    padding: 20px;
+  }
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cart-item-image {
+    margin-bottom: 10px;
+  }
+  .cart-icon-btn {
+    padding: 10px;
+  }
+  .cart-icon-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+}

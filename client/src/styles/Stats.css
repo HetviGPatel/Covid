@@ -1,0 +1,397 @@
+/* CovidStats.css - Green Theme Professional Redesign */
+
+/* Base styles for COVID dashboard */
+.covid-stats-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2e3d2e;
+  line-height: 1.6;
+  background: #f9fcfa;
+}
+
+/* Loading spinner */
+.covid-stats-loader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  text-align: center;
+}
+
+.covid-stats-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e9f5ec;
+  border-top: 4px solid #2ecc71;
+  border-radius: 50%;
+  animation: covid-stats-spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes covid-stats-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.covid-stats-loader-text {
+  font-size: 1.2rem;
+  color: #6b7c6b;
+  margin: 0;
+}
+
+/* Header styles */
+.covid-stats-header {
+  margin-bottom: 20px;
+  /* display: flex; */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.covid-stats-title {
+  text-align: center!important;
+  margin: 0;
+  font-size: 2rem;
+  color: #1b4332;
+  font-weight: 600;
+}
+
+/* Button styles */
+.covid-stats-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.covid-stats-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(34, 139, 34, 0.2);
+}
+
+.covid-stats-btn-primary {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+}
+
+.covid-stats-btn-primary:hover {
+  background: linear-gradient(135deg, #27ae60, #1e8449);
+}
+
+.covid-stats-btn-secondary {
+  background-color: #e9f5ec;
+  color: #2e3d2e;
+}
+
+.covid-stats-btn-secondary:hover {
+  background-color: #d0ebd8;
+}
+
+.covid-stats-btn-back {
+  background-color: #f8f9fa;
+  color: #495057;
+  margin-bottom: 15px;
+}
+
+.covid-stats-btn-back:hover {
+  background-color: #e9ecef;
+}
+
+/* View toggle buttons */
+.covid-stats-view-toggle {
+  margin-bottom: 25px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Section headers */
+.covid-stats-section-title {
+  margin: 30px 0 20px;
+  color: #1b4332;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-bottom: 3px solid #2ecc71;
+  padding-bottom: 10px;
+}
+
+/* Map and table layout */
+.covid-stats-content-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1024px) {
+  .covid-stats-content-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* Map container */
+.covid-stats-map-container {
+  flex: 1;
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(34, 139, 34, 0.1);
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+}
+
+.covid-stats-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+/* Table container */
+.covid-stats-table-container {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(34, 139, 34, 0.1);
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+}
+
+.covid-stats-table-header {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  padding: 15px 20px;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.covid-stats-table-scroll {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Table styles */
+.covid-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.covid-stats-table th,
+.covid-stats-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.covid-stats-table th {
+  background-color: #f1fdf6;
+  position: sticky;
+  top: 0;
+  font-weight: 600;
+  color: #1b4332;
+  z-index: 10;
+}
+
+.covid-stats-table tr:hover {
+  background-color: #f1fdf6;
+  transform: scale(1.001);
+  transition: all 0.2s ease;
+}
+
+.covid-stats-table tr.highlighted {
+  background-color: #d8f3dc !important;
+}
+
+.covid-stats-table td {
+  color: #2e3d2e;
+}
+
+/* Graph sections */
+.covid-stats-graph-section {
+  margin: 40px 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(34, 139, 34, 0.1);
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+}
+
+.covid-stats-graph-header {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  padding: 15px 20px;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.covid-stats-graph-container {
+  padding: 20px;
+  min-height: 320px;
+}
+
+/* Chart responsive container */
+.covid-stats-chart-wrapper {
+  width: 100%;
+  height: 300px;
+}
+
+/* Tooltip styles */
+.covid-stats-tooltip {
+  background-color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(34, 139, 34, 0.15);
+  border: 1px solid #e9ecef;
+  max-width: 300px;
+  font-size: 14px;
+  color: black;
+  line-height: 1.4;
+}
+
+.covid-stats-tooltip-line {
+  margin: 2px 0;
+}
+
+/* Color legend */
+.covid-stats-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 15px 0;
+  padding: 15px;
+  background: #f9fcfa;
+  border-radius: 8px;
+}
+
+.covid-stats-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.covid-stats-legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+/* Map geography hover effects */
+.covid-stats-map-container svg path:hover {
+  filter: brightness(1.15);
+  transition: filter 0.2s ease;
+}
+
+/* No data message */
+.covid-stats-no-data {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+  font-size: 1.1rem;
+  background: #f1fdf6;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .covid-stats-container {
+    padding: 15px;
+  }
+  
+  .covid-stats-title {
+    font-size: 1.6rem;
+  }
+  
+  .covid-stats-section-title {
+    font-size: 1.4rem;
+  }
+  
+  .covid-stats-view-toggle {
+    flex-direction: column;
+  }
+  
+  .covid-stats-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .covid-stats-content-row {
+    gap: 15px;
+  }
+  
+  .covid-stats-table-scroll {
+    max-height: 400px;
+  }
+  
+  .covid-stats-graph-container {
+    padding: 15px;
+  }
+  
+  .covid-stats-chart-wrapper {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .covid-stats-container {
+    padding: 10px;
+  }
+  
+  .covid-stats-title {
+    font-size: 1.4rem;
+  }
+  
+  .covid-stats-table th,
+  .covid-stats-table td {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  
+  .covid-stats-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Animation for data loading */
+.covid-stats-fade-in {
+  animation: covid-stats-fadeIn 0.5s ease-in;
+}
+
+@keyframes covid-stats-fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+.covid-stats-table-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.covid-stats-table-scroll::-webkit-scrollbar-track {
+  background: #f1fdf6;
+  border-radius: 4px;
+}
+
+.covid-stats-table-scroll::-webkit-scrollbar-thumb {
+  background: #9ae6b4;
+  border-radius: 4px;
+}
+
+.covid-stats-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #2ecc71;
+}

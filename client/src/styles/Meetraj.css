@@ -1,0 +1,378 @@
+/* Professional Prime Blue Sidebar - Clean & Minimal Design */
+
+:root {
+  --prime-blue: #1e40af;
+  --prime-blue-light: #3b82f6;
+  --prime-blue-dark: #1e3a8a;
+  --prime-blue-ultra-light: #dbeafe;
+  --prime-blue-accent: #60a5fa;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --gradient-primary: linear-gradient(135deg, var(--prime-blue) 0%, var(--prime-blue-light) 100%);
+  --gradient-accent: linear-gradient(45deg, var(--prime-blue-accent) 0%, var(--prime-blue-light) 100%);
+}
+
+/* Modern Glassmorphism Navigation */
+.sidebar.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(30, 64, 175, 0.1);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animated Brand Title */
+.sidebar-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.sidebar-title::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-accent);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.sidebar-title:hover::after {
+  width: 100%;
+}
+
+/* Modern Toggle Button */
+.sidebar-toggle-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gradient-primary);
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.sidebar-toggle-btn:active {
+  transform: translateY(0);
+}
+
+/* Clean Navigation Menu */
+.sidebar-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Menu Items */
+.menu-item {
+  position: relative;
+}
+
+.menu-item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--gray-600);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* Unique Sliding Background Effect */
+.menu-item a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-accent);
+  opacity: 0.1;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.menu-item a:hover::before {
+  left: 0;
+}
+
+.menu-item a:hover {
+  color: var(--prime-blue);
+  background: var(--prime-blue-ultra-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Menu Label Styling */
+.menu-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Active State with Modern Indicator */
+.menu-item.active a {
+  background: var(--gradient-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.menu-item.active a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 3px;
+  background: var(--white);
+  border-radius: 2px;
+  animation: activeIndicator 2s infinite;
+}
+
+@keyframes activeIndicator {
+  0%, 100% { 
+    opacity: 1; 
+    transform: translateX(-50%) scaleX(1); 
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: translateX(-50%) scaleX(1.3); 
+  }
+}
+
+/* Minimalist Profile Section */
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 16px;
+  background: var(--gray-50);
+  border: 2px solid var(--gray-200);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sidebar-profile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-accent);
+  opacity: 0.08;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.sidebar-profile:hover::before {
+  left: 0;
+}
+
+.sidebar-profile:hover {
+  border-color: var(--prime-blue-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Avatar Styling with Modern Effects */
+.sidebar-avatar-img,
+.sidebar-avatar-fallback {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--white);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--white);
+  background: var(--gradient-primary);
+}
+
+.sidebar-profile:hover .sidebar-avatar-img,
+.sidebar-profile:hover .sidebar-avatar-fallback {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sidebar.top-nav {
+    padding: 0 1.5rem;
+  }
+  
+  .menu-item a {
+    padding: 0.75rem 1.25rem;
+    min-width: 100px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar.top-nav {
+    padding: 0 1rem;
+    height: 70px;
+  }
+  
+  .sidebar-title {
+    font-size: 1.5rem;
+  }
+  
+  .sidebar-toggle-btn {
+    display: flex;
+  }
+  
+  .sidebar-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+  }
+  
+  .sidebar-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .menu-item {
+    width: 100%;
+  }
+  
+  .menu-item a {
+    justify-content: flex-start;
+    padding: 1rem 1.5rem;
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .sidebar-profile {
+    padding: 0.4rem;
+  }
+  
+  .sidebar-avatar-img,
+  .sidebar-avatar-fallback {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar.top-nav {
+    padding: 0 0.75rem;
+  }
+  
+  .sidebar-title {
+    font-size: 1.25rem;
+  }
+  
+  .sidebar-avatar-img,
+  .sidebar-avatar-fallback {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .menu-item a {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Enhanced Focus States for Accessibility */
+.menu-item a:focus,
+.sidebar-toggle-btn:focus,
+.sidebar-profile:focus {
+  outline: 2px solid var(--prime-blue-accent);
+  outline-offset: 2px;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.sidebar-profile.loading {
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Smooth Transitions */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}

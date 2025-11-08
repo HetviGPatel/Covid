@@ -1,0 +1,573 @@
+HospitalDashboard.css
+
+/* Global resets and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7fb; /* Light blue-gray background for professional feel */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container layout */
+.hospital-dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    background-color: #007bff; /* Primary blue */
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header h2 {
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar-nav li:hover,
+.sidebar-nav li.active {
+    background-color: #0056b3; /* Darker blue on hover/active */
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.sidebar-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #ffffff;
+    color: #007bff;
+    border: 1px solid #007bff;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.sidebar-btn:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+.btn-icon {
+    margin-right: 8px;
+}
+
+/* Main content styles */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #f4f7fb;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+/* Error and loading styles */
+.dashboard-error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.dashboard-loading {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #007bff;
+    margin-top: 50px;
+}
+
+/* Dashboard view styles */
+.dashboard-view h2,
+.bed-management-view h2,
+.booking-requests-view h2 {
+    font-size: 1.5rem;
+    color: #0056b3;
+    margin-bottom: 15px;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.summary-card h3 {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    font-size: 1.8rem;
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Dashboard sections */
+.dashboard-section {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.dashboard-section h3 {
+    font-size: 1.3rem;
+    color: #0056b3;
+    margin-bottom: 15px;
+}
+
+/* Bed form styles */
+.bed-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.submit-btn {
+    grid-column: span 1;
+    padding: 12px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+
+.cancel-btn {
+    grid-column: span 1;
+    padding: 12px;
+    background-color: #6c757d;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Tables styles */
+.bed-table-container,
+.booking-table-container {
+    overflow-x: auto;
+}
+
+.bed-table,
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.bed-table th,
+.bed-table td,
+.booking-table th,
+.booking-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.bed-table th,
+.booking-table th {
+    background-color: #e7f1ff; /* Light blue header */
+    color: #0056b3;
+    font-weight: bold;
+}
+
+.edit-btn,
+.delete-btn,
+.approve-btn,
+.reject-btn,
+.complete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-right: 5px;
+}
+
+.edit-btn {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.edit-btn:hover {
+    background-color: #e0a800;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.approve-btn {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+.approve-btn:hover {
+    background-color: #218838;
+}
+
+.reject-btn {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.reject-btn:hover {
+    background-color: #c82333;
+}
+
+.complete-btn {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+.complete-btn:hover {
+    background-color: #0056b3;
+}
+
+.no-data {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Booking filters */
+.booking-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.search-filter,
+.status-filter {
+    flex: 1;
+}
+
+.search-filter input,
+.status-filter select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.search-filter input:focus,
+.status-filter select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Status colors */
+.status-pending {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.status-approved {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.status-completed {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Error fallback styles */
+.error-fallback {
+    text-align: center;
+    margin: 50px auto;
+    max-width: 600px;
+    padding: 20px;
+    background-color: #ffebee;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.error-fallback h2 {
+    color: #c62828;
+    margin-bottom: 10px;
+}
+
+.error-fallback p {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.error-fallback button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.error-fallback button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .hospital-dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-header {
+        display: none;
+    }
+
+    .sidebar-nav ul {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .sidebar-nav li {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        margin: 0;
+        font-size: 0.8rem;
+    }
+
+    .sidebar-footer {
+        display: none; /* Hide buttons in bottom nav, perhaps add as separate */
+    }
+
+    .main-content {
+        padding: 20px;
+        margin-bottom: 60px; /* Space for bottom nav */
+    }
+
+    .bed-form {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking-filters {
+        flex-direction: column;
+    }
+
+    .bed-table-container,
+    .booking-table-container {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-view h2,
+    .bed-management-view h2,
+    .booking-requests-view h2 {
+        font-size: 1.2rem;
+    }
+
+    .summary-card p {
+        font-size: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        font-size: 0.9rem;
+    }
+
+    .submit-btn,
+    .cancel-btn,
+    .edit-btn,
+    .delete-btn,
+    .approve-btn,
+    .reject-btn,
+    .complete-btn {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+}
+
+/* Review Modal Styles */
+.review-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.review-modal .modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 500px;
+  max-width: 90%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-modal h2 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.rating-section {
+  margin: 1.5rem 0;
+}
+
+.star-rating {
+  display: inline-block;
+  margin-left: 1rem;
+}
+
+.star-rating .star {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star-rating .star.filled {
+  color: #f39c12;
+}
+
+.review-modal textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Add to existing styles */
+.booking-table .status-completed {
+  background-color: #27ae60;
+  color: white;
+}

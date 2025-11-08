@@ -1,0 +1,357 @@
+.hero {
+  text-align: center;
+  padding: 120px 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+  color: #20402d;
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Real-time COVID Data Visualization */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(45deg, transparent 48%, rgba(59, 130, 246, 0.08) 49%, rgba(59, 130, 246, 0.08) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(16, 185, 129, 0.06) 49%, rgba(16, 185, 129, 0.06) 51%, transparent 52%);
+  background-size: 80px 80px, 120px 120px;
+  animation: dataStream 25s linear infinite;
+  z-index: 1;
+}
+
+/* Hospital Network Connectivity */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 25% 25%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 75%, rgba(16, 185, 129, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 25%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 25% 75%, rgba(34, 197, 94, 0.04) 0%, transparent 50%);
+  animation: networkPulse 20s ease-in-out infinite;
+  z-index: 1;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating Medical Icons */
+.hero-icons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.medical-icon {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.12;
+  color: #64748b;
+  animation: none;
+  transition: opacity 0.3s ease;
+}
+
+.medical-icon:nth-child(1) {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.medical-icon:nth-child(2) {
+  top: 30%;
+  right: 20%;
+  animation-delay: 2s;
+}
+
+.medical-icon:nth-child(3) {
+  bottom: 25%;
+  left: 20%;
+  animation-delay: 4s;
+}
+
+.medical-icon:nth-child(4) {
+  bottom: 35%;
+  right: 15%;
+  animation-delay: 6s;
+}
+
+.hero h2 {
+  font-size: 4.2rem;
+  font-weight: 900;
+  margin-bottom: 24px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  animation: slideInFromLeft 1s ease-out;
+  position: relative;
+}
+
+.hero h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  border-radius: 2px;
+  animation: expandLine 1s ease-out 0.5s both;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  color: #10682d;
+  max-width: 650px;
+  margin: 0 auto 45px;
+  line-height: 1.7;
+  font-weight: 400;
+  animation: slideInFromRight 1s ease-out 0.3s both;
+}
+
+.hero-btn {
+  background: linear-gradient(135deg, rgb(29, 99, 51) 0%, #449b73 100%);
+  color: white;
+  padding: 18px 36px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px rgba(3, 72, 42, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideInFromBottom 1s ease-out 0.6s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.hero-btn:hover::before {
+  left: 100%;
+}
+
+.hero-btn::after {
+  content: '→';
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(28, 135, 56, 0.233);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-btn:hover::after {
+  transform: translateX(4px);
+}
+
+.hero-btn:active {
+  transform: translateY(-1px) scale(1);
+  box-shadow: 0 8px 32px rgba(6, 84, 61, 0.3);
+}
+
+/* Professional Data Stream Animation */
+@keyframes dataStream {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 80px 80px, -120px 120px;
+  }
+}
+
+@keyframes networkPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  75% {
+    opacity: 0.9;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes floatMedical {
+
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandLine {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80px;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 100px 20px;
+    min-height: 70vh;
+  }
+  
+  .hero h2 {
+    font-size: 3.5rem;
+  }
+  
+  .medical-icon {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 80px 20px;
+    min-height: 60vh;
+  }
+  
+  .hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+  }
+  
+  .hero p {
+    font-size: 1.15rem;
+    margin-bottom: 35px;
+    max-width: 90%;
+  }
+  
+  .hero-btn {
+    padding: 16px 30px;
+    font-size: 1rem;
+  }
+  
+  .medical-icon {
+    font-size: 18px;
+  }
+  
+  .hero::after {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 60px 15px;
+    min-height: 55vh;
+  }
+  
+  .hero h2 {
+    font-size: 2.2rem;
+    margin-bottom: 18px;
+  }
+  
+  .hero h2::after {
+    width: 60px;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+  
+  .hero-btn {
+    padding: 14px 26px;
+    font-size: 0.95rem;
+  }
+  
+  .medical-icon {
+    display: none;
+  }
+  
+  .hero::after {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h2 {
+    font-size: 1.9rem;
+  }
+  
+  .hero p {
+    font-size: 0.95rem;
+  }
+  
+  .hero-btn {
+    padding: 12px 22px;
+    font-size: 0.9rem;
+  }
+}
